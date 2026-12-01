@@ -16,44 +16,58 @@ import {
   PointPool, sparkles, burst, smoke, makeExclaim, makeHeart, makeLightColumn, makeRing, makeRuneCircle, makePortal, Rain,
 } from '../fx/fx.js';
 
-export const DURATION = 160;
+export const DURATION = 172.5;
+
+// A partir del segundo 96 las escenas usan el "tiempo de guion" original:
+// el tramo de la persecución se ralentiza (aparición de los perros a cámara lenta)
+// para dejar leer la narración completa. [tiempo real, tiempo de guion, velocidad]
+const WARP = [[96, 86, 1], [108.2, 98.2, 1 / 3.5], [111.7, 99.2, 1]];
+export function toScript(t) {
+  if (t < 96) return t;
+  let seg = WARP[0];
+  for (const w of WARP) if (t >= w[0]) seg = w;
+  return seg[1] + (t - seg[0]) * seg[2];
+}
 
 // ---------------------------------------------------------------- textos
 const LETTER = '«Jack, no tengo tiempo ahora para contarte más, pero debo irme a un lugar al que mis hijos todavía no pueden seguirme.\n\nTe los dejo a ti porque no se me ocurre nadie mejor a quien confiarle a mis hijos.\n\nTe prometo que volveré y te contaré más».';
 
 export const CUES = [
   { type: 'narr', t0: 1.4, t1: 8.6, text: 'Un día, al volver de su patrulla rutinaria, el caballero Jack regresa a casa…' },
-  { type: 'narr', t0: 9.4, t1: 15.4, text: '…y se encuentra algo inesperado frente a su puerta.' },
-  { type: 'narr', t0: 16.4, t1: 22.2, text: 'Una cesta con dos gatitos bebés… y una carta.' },
+  { type: 'narr', t0: 9.4, t1: 15.4, text: '…y se encuentra una cesta frente a su puerta.' },
+  { type: 'narr', t0: 16.4, t1: 22.2, text: 'Dentro hay dos gatitos bebés… y una carta.' },
   { type: 'letter', t0: 24.4, t1: 41.8, typeStart: 25.2, typeEnd: 38.6, text: LETTER },
   { type: 'dialog', t0: 42.9, t1: 48.6, name: 'Jack', text: 'Ay… Amigo, claro que lo haré.', cps: 14 },
-  { type: 'narr', t0: 49.6, t1: 57.2, text: 'Jack se hace cargo de Mushu y Gajeel, y los cuida como si fueran sus propios hijos.' },
-  { type: 'narr', t0: 58.0, t1: 65.2, text: 'A Gajeel le enseña todo lo que sabe sobre el manejo de la espada.' },
-  { type: 'narr', t0: 66.0, t1: 70.6, text: 'Pero con Mushu es diferente: su conexión con la magia es muy fuerte.' },
-  { type: 'narr', t0: 70.9, t1: 75.3, text: 'Por eso le enseña todo lo que sabe de magia, con los libros que guarda y sus propios conocimientos.' },
-  { type: 'narr', t0: 76.0, t1: 80.2, text: 'Pronto se da cuenta de que la magia de Mushu es extraordinaria…' },
-  { type: 'narr', t0: 80.4, t1: 84.8, text: '…y de que, cuando despierte todo su potencial, podría llegar a ser más poderoso que cualquier mago conocido.' },
-  { type: 'narr', t0: 86.2, t1: 92.6, text: 'Un día, Mushu y Gajeel salen sin la supervisión de Jack.' },
-  { type: 'narr', t0: 93.6, t1: 97.6, text: 'De pronto, unos perros empiezan a perseguirlos.' },
-  { type: 'narr', t0: 97.9, t1: 102.9, text: 'Son soldados de Hades, enviados para eliminar a Castiel —el padre de Mushu y Gajeel— y a toda su descendencia.' },
-  { type: 'narr', t0: 103.8, t1: 107.9, text: 'Jack se interpone entre los perros y los pequeños para protegerlos…' },
-  { type: 'narr', t0: 108.3, t1: 112.6, text: '…pero son demasiados.' },
-  { type: 'narr', t0: 121.6, t1: 128.8, text: 'Mushu y Gajeel lloran desconsoladamente junto a Jack.' },
-  { type: 'dialog', t0: 133.4, t1: 140.5, name: 'Castiel', text: 'Yo sé cómo recuperar el alma de Jack, pero, para conseguirlo, deberéis acompañarme al inframundo.', cps: 22 },
-  { type: 'dialog', t0: 140.8, t1: 144.6, name: 'Castiel', text: 'Seguidme, yo os guiaré.', cps: 16 },
-  { type: 'narr', t0: 147.6, t1: 151.9, text: 'Y así comienza la aventura…' },
-  { type: 'title', t0: 152.2, t1: 159.7 },
+  { type: 'narr', t0: 49.6, t1: 57.2, text: 'Jack se hace cargo de Mushu y Gajeel. Los cuida como si fueran sus propios hijos.' },
+  { type: 'narr', t0: 58.0, t1: 65.2, text: 'A Gajeel le enseña todo lo que sabe sobre el manejo de la espada…' },
+  { type: 'narr', t0: 66.0, t1: 73.0, text: '…pero con Mushu es diferente. Hay algo en él que lo hace especial: su conexión con la magia es muy fuerte.' },
+  { type: 'narr', t0: 73.3, t1: 80.7, text: 'Por eso, decide enseñarle todo lo que sabe de magia, utilizando los libros que guarda y compartiendo con él sus propios conocimientos.' },
+  { type: 'narr', t0: 82.0, t1: 87.8, text: 'Sin embargo, pronto se da cuenta de que la magia de Mushu es extraordinaria…' },
+  { type: 'narr', t0: 88.1, t1: 94.4, text: '…y de que, cuando despierte todo su potencial, podría llegar a ser mucho más poderoso que cualquier mago conocido hasta entonces.' },
+  { type: 'narr', t0: 96.4, t1: 102.6, text: 'Un día, Mushu y Gajeel salen sin la supervisión de Jack.' },
+  { type: 'narr', t0: 103.6, t1: 107.6, text: 'Mientras están fuera, unos perros empiezan a perseguirlos.' },
+  { type: 'narr', t0: 107.9, t1: 113.3, text: 'Estos animales han sido enviados por Hades para eliminar a Castiel y a toda su descendencia.' },
+  { type: 'narr', t0: 113.5, t1: 116.1, text: 'Castiel es el padre de Mushu y Gajeel.' },
+  { type: 'narr', t0: 116.3, t1: 120.4, text: 'Jack se interpone entre los animales y los pequeños para protegerlos…' },
+  { type: 'narr', t0: 120.8, t1: 125.1, text: '…pero son demasiados…' },
+  { type: 'narr', t0: 129.9, t1: 132.1, text: '…y acaba muriendo.' },
+  { type: 'narr', t0: 134.1, t1: 141.3, text: 'Gajeel y Mushu lloran desconsoladamente junto al cadáver de Jack.' },
+  { type: 'narr', t0: 142.2, t1: 145.5, text: 'En ese momento, aparece Castiel y les dice:' },
+  { type: 'dialog', t0: 145.9, t1: 153.0, name: 'Castiel', text: 'Yo sé cómo recuperar el alma de Jack, pero, para conseguirlo, deberéis acompañarme al inframundo.', cps: 22 },
+  { type: 'dialog', t0: 153.3, t1: 157.1, name: 'Castiel', text: 'Seguidme, yo os guiaré.', cps: 16 },
+  { type: 'narr', t0: 160.1, t1: 164.4, text: 'Y así comienza la aventura.' },
+  { type: 'title', t0: 164.7, t1: 172.2 },
 ];
 
 const FADE = [
   [0, 1], [1.6, 0], [48.7, 0], [49.05, 1], [49.4, 0], [57.3, 0], [57.5, 1], [57.75, 0], [65.3, 0], [65.5, 1], [65.75, 0],
-  [84.5, 0], [85.4, 1], [85.9, 1], [86.8, 0], [119.6, 0], [120.5, 1], [120.8, 1], [122.0, 0], [158.6, 0], [160, 1],
+  [94.5, 0], [95.4, 1], [95.9, 1], [96.8, 0], [132.1, 0], [133.0, 1], [133.3, 1], [134.5, 0], [171.1, 0], [172.5, 1],
 ];
 const FLASH = [
-  [0, 0], [77.0, 0], [77.12, 0.85], [77.9, 0], [113.82, 0], [113.9, 0.95], [114.5, 0], [131.0, 0], [131.3, 0.6], [132.0, 0],
-  [154.8, 0], [155.3, 0.7], [156.3, 0],
+  [0, 0], [82.5, 0], [82.62, 0.85], [83.4, 0], [126.32, 0], [126.4, 0.95], [127.0, 0], [143.5, 0], [143.8, 0.6], [144.5, 0],
+  [167.3, 0], [167.8, 0.7], [168.8, 0],
 ];
-const BARS = [[0, 46], [158, 46], [160, 46]];
+const BARS = [[0, 46], [172.5, 46]];
 
 // ---------------------------------------------------------------- utilidades
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -481,21 +495,31 @@ export async function createIntro(renderer, opts = {}) {
         world.setShadowFocus(-9, 7.4, 6);
       },
     },
-    // 8 · Montaje: lecciones de magia
+    // 8 · Montaje: lecciones de magia (libros y conocimientos de Jack)
     {
-      t0: 65.5, t1: 75.5, run(lt, t) {
+      t0: 65.5, t1: 81.0, run(lt, t) {
         world.setMood('day');
         world.basket.visible = false;
         use(jack, -6.95, 9.55, 1.05);
-        jack.idle(t, 0.6); pose.point(jack, smooth(range(t, 65.9, 66.6)) * (1 - smooth(range(t, 70.6, 71.2))));
-        jack.expression(t > 71 ? 'happy' : 'soft', 1);
+        jack.idle(t, 0.6);
+        pose.point(jack, smooth(range(t, 65.9, 66.6)) * (1 - smooth(range(t, 72.8, 73.5))));
+        // Jack comparte su propia magia: levanta la pata con chispas doradas
+        const demo = smooth(range(t, 73.8, 74.6)) * (1 - smooth(range(t, 76.6, 77.4)));
+        jack.J.armR.rotation.x -= 1.9 * demo; jack.J.armR.rotation.z += 0.35 * demo;
+        jack.J.head.rotation.y += 0.25 * demo;
+        jack.expression(t > 77.4 ? 'happy' : 'soft', 1);
         jack.updateCloth(t, { lift: 0.05, wind: 0.25 });
-        const ms = lerp(0.85, 0.95, range(t, 65.5, 75.5));
+        if (demo > 0.05) {
+          const paw = worldOf(jack.J.handR, V3());
+          sparkles(starPool, t, paw, { count: 24, radius: 0.22, color: 0xffd36a, size: 0.09, rise: 0.5, seed: 61, intensity: demo });
+        }
+        const ms = lerp(0.85, 0.95, range(t, 65.5, 81.0));
         use(mushu, -5.3, 9.9, -1.95, ms);
         mushu.idle(t, 0.8);
         const practice = smooth(range(t, 66.8, 67.6));
-        pose.staffForward(mushu, practice);
-        const success = smooth(range(t, 70.8, 71.6));
+        pose.staffForward(mushu, practice * (1 - demo));
+        mushu.lookYaw(0.35 * demo, 0);
+        const success = smooth(range(t, 77.6, 78.4));
         pose.cast(mushu, success * 0.7);
         mushu.expression(success > 0.5 ? 'happy' : 'determined', 1);
         mushu.updateCloth(t, {});
@@ -507,52 +531,63 @@ export async function createIntro(renderer, opts = {}) {
           b.visible = true;
           const a = t * (0.9 + success * 0.6) + (i * Math.PI * 2) / 3;
           const st = SPOTS.stump;
-          const rx = -5.3 + Math.cos(a) * 0.75, rz = 9.9 + Math.sin(a) * 0.75;
+          const rx = -5.2 + Math.cos(a) * 0.62, rz = 9.95 + Math.sin(a) * 0.62;
           const sx = st.x - 0.15, sz = st.z - 0.12;
-          b.position.set(lerp(sx, rx, fl), lerp(0.66 + i * 0.09, 1.6 + Math.sin(t * 2 + i) * 0.12 + success * 0.25, fl), lerp(sz, rz, fl));
+          b.position.set(lerp(sx, rx, fl), lerp(0.66 + i * 0.09, 1.85 + Math.sin(t * 2 + i) * 0.12 + success * 0.2, fl), lerp(sz, rz, fl));
           b.rotation.set(Math.sin(t * 1.3 + i) * 0.3 * fl, a * fl, Math.sin(t * 1.7 + i) * 0.2 * fl);
           if (fl > 0.2) sparkles(glowPool, t, b.position, { count: 4, radius: 0.2, color: 0x9fe0ff, size: 0.18, rise: 0.2, seed: 20 + i, intensity: 0.5 });
         });
-        camK(lt, [[0, [-3.1, 2.2, 14.6], [-5.9, 1.0, 9.6], 32], [10, [-3.5, 2.0, 13.9], [-5.95, 1.05, 9.7], 31]], 0, t);
+        camK(lt, [
+          [0, [-3.1, 2.2, 14.6], [-5.9, 1.0, 9.6], 32],
+          [8, [-3.4, 2.05, 14.1], [-5.95, 1.05, 9.65], 31],
+          [15.5, [-3.8, 1.85, 13.4], [-6.0, 1.1, 9.7], 30],
+        ], 0, t);
         world.setShadowFocus(-6, 9.5, 6);
       },
     },
     // 9 · La magia extraordinaria de Mushu
     {
-      t0: 75.5, t1: 86, run(lt, t) {
+      t0: 81.0, t1: 96, run(lt, t) {
         world.setMood('day');
         world.basket.visible = false;
         const M = V3(-5.3, 0, 9.9);
+        const E = 82.5; // estallido
         use(jack, -7.35, 10.7, 1.2);
         jack.idle(t, 0.6);
-        const shield = smooth(range(t, 77.0, 77.4)) * (1 - smooth(range(t, 80.6, 81.6)));
+        const shield = smooth(range(t, E, E + 0.4)) * (1 - smooth(range(t, 86.6, 87.6)));
         pose.shieldEyes(jack, shield);
         jack.J.hips.position.y -= 0.05 * shield;
-        jack.expression('surprised', clamp(shield + smooth(range(t, 77, 77.3)) * (1 - smooth(range(t, 82, 84)))));
-        const wind = smooth(range(t, 77, 77.5)) * (1 - smooth(range(t, 81, 83)));
+        const amazed = smooth(range(t, E, E + 0.3)) * (1 - smooth(range(t, 89.2, 90.4)));
+        jack.expression(amazed > 0.4 ? 'surprised' : 'soft', amazed > 0.4 ? amazed : 1);
+        // se queda pensativo: inclina la cabeza mirando a Mushu
+        const think = smooth(range(t, 89.6, 90.8));
+        jack.J.head.rotation.z += 0.12 * think;
+        jack.J.head.rotation.x += 0.06 * think;
+        const wind = smooth(range(t, E, E + 0.5)) * (1 - smooth(range(t, 87.0, 89.0)));
         jack.updateCloth(t, { lift: 0.9 * wind + 0.05, wind: 0.25 + 1.2 * wind, side: 0.2 * wind });
-        exclaimAt(t, 77.25, worldOf(jack.J.head, V3()).add(V3(0, 1.15, 0)), 1.4);
-        const ms = 0.95;
-        use(mushu, M.x, M.z, -1.9, ms);
+        exclaimAt(t, E + 0.25, worldOf(jack.J.head, V3()).add(V3(0, 1.15, 0)), 1.4);
+        use(mushu, M.x, M.z, -1.9, 0.95);
         mushu.idle(t, 0.8);
-        const castK = smooth(range(t, 75.7, 76.6));
+        const castK = smooth(range(t, 81.2, 82.1)) * (1 - smooth(range(t, 89.0, 89.8)));
         pose.cast(mushu, castK);
-        const lift = smooth(range(t, 77.0, 78.0)) * (1 - smooth(range(t, 82.0, 83.5)));
+        const lift = smooth(range(t, E, E + 1.0)) * (1 - smooth(range(t, 88.0, 89.5)));
         mushu.root.position.y += lift * 0.35 + Math.sin(t * 3) * 0.04 * lift;
-        mushu.expression('determined', 1);
+        const after = smooth(range(t, 89.8, 90.6));
+        mushu.lookYaw(-0.5 * after, 0.1 * after);
+        mushu.expression(after > 0.5 ? 'happy' : 'determined', 1);
         mushu.closeEyes(0.6 * lift);
         mushu.updateCloth(t, { lift: lift, wind: 0.3 + lift });
         // runas, columna y anillos
-        const runeK = smooth(range(t, 75.9, 76.9)) * (1 - smooth(range(t, 83.0, 84.2)));
+        const runeK = smooth(range(t, 81.4, 82.4)) * (1 - smooth(range(t, 89.0, 90.2)));
         if (runeK > 0) {
           rune.visible = true;
           rune.position.set(M.x, 0.03, M.z);
-          rune.scale.setScalar(1.6 * easeOutBack(range(t, 75.9, 76.9)));
+          rune.scale.setScalar(1.6 * easeOutBack(range(t, 81.4, 82.4)));
           rune.rotation.y = t * 0.6;
           rune.userData.inner.rotation.y = -t * 1.4;
           rune.userData.mat.opacity = runeK;
         }
-        const colK = smooth(range(t, 77.0, 77.5)) * (1 - smooth(range(t, 82.6, 84.0)));
+        const colK = smooth(range(t, E, E + 0.5)) * (1 - smooth(range(t, 88.6, 90.0)));
         if (colK > 0) {
           column.visible = true;
           column.position.set(M.x, 5.0, M.z);
@@ -561,7 +596,7 @@ export async function createIntro(renderer, opts = {}) {
           column.userData.mat.uniforms.uAlpha.value = colK * 0.9;
         }
         rings.forEach((r, i) => {
-          const r0 = 77.0 + i * 0.65;
+          const r0 = E + i * 0.65;
           const k = range(t, r0, r0 + 1.6);
           if (k <= 0 || k >= 1) return;
           r.visible = true;
@@ -572,18 +607,20 @@ export async function createIntro(renderer, opts = {}) {
         const orb = worldOf(mushu.staff.userData.orb, V3());
         sparkles(starPool, t, orb, { count: 30, radius: 0.35, color: 0x8fd6ff, size: 0.1, rise: 0.4, seed: 11 });
         if (colK > 0) sparkles(starPool, t, V3(M.x, 1.2, M.z), { count: 90, radius: 1.6, color: 0x9fe0ff, size: 0.16, rise: 5, seed: 31, intensity: colK, swirl: 2 });
-        burst(starPool, t, 77.0, V3(M.x, 1.0, M.z), { count: 120, speed: 7, life: 1.6, color: 0xc8f0ff, size: 0.18, gravity: -1, seed: 7 });
+        if (after > 0) sparkles(glowPool, t, V3(M.x, 0.9, M.z), { count: 18, radius: 1.0, color: 0x9fe0ff, size: 0.2, rise: 1.2, seed: 33, intensity: 0.6 * after });
+        burst(starPool, t, E, V3(M.x, 1.0, M.z), { count: 120, speed: 7, life: 1.6, color: 0xc8f0ff, size: 0.18, gravity: -1, seed: 7 });
         orbGlow.visible = true;
         orbGlow.position.copy(orb);
         orbGlow.material.opacity = 0.5 + 0.5 * colK;
         orbGlow.scale.setScalar(1.5 + 4 * colK);
-        const sh = 0.05 * pulse(t, 77.0, 78.4, 0.05, 0.8);
+        const sh = 0.05 * pulse(t, E, E + 1.4, 0.05, 0.8);
         camK(lt, [
           [0, [-3.5, 1.35, 15.6], [-5.9, 1.2, 9.9], 34],
           [1.5, [-3.6, 1.3, 15.4], [-5.9, 1.4, 9.9], 34],
           [3.0, [-3.8, 1.2, 15.8], [-5.8, 3.2, 9.9], 38],
-          [6.0, [-3.9, 1.25, 15.2], [-5.9, 2.4, 9.9], 36],
-          [10.5, [-4.2, 1.45, 14.4], [-6.0, 1.3, 9.9], 34],
+          [7.0, [-3.9, 1.25, 15.2], [-5.9, 2.4, 9.9], 36],
+          [9.0, [-4.4, 1.45, 14.6], [-6.1, 1.3, 10.1], 34],
+          [15, [-5.0, 1.55, 13.6], [-6.4, 1.1, 10.3], 30],
         ], sh, t);
         world.setShadowFocus(-6, 10, 7);
       },
@@ -1149,16 +1186,21 @@ export async function createIntro(renderer, opts = {}) {
   }
 
   // ---------------- render ----------------
+  // Escenas 1-9 en tiempo real; 10-16 en tiempo de guion (ver WARP)
+  const early = shots.slice(0, 9), late = shots.slice(9);
+
   function renderAt(t) {
     t = clamp(t, 0, DURATION - 1e-4);
     resetFrame();
-    const shot = shots.find((s) => t >= s.t0 && t < s.t1) || shots[shots.length - 1];
-    shot.run(t - shot.t0, t);
+    const list = t < 96 ? early : late;
+    const st = t < 96 ? t : toScript(t);
+    const shot = list.find((s) => st >= s.t0 && st < s.t1) || list[list.length - 1];
+    shot.run(st - shot.t0, st);
     world.update(t);
     for (const p of pools) p.end(camera);
     overlay.update(t);
     renderer.render(scene, camera);
   }
 
-  return { duration: DURATION, skipTo: 151.5, renderAt, scene, camera };
+  return { duration: DURATION, skipTo: 164.2, renderAt, scene, camera };
 }

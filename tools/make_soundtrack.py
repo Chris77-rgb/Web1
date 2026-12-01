@@ -11,7 +11,7 @@ import wave
 import numpy as np
 
 SR = 44100
-DUR = 160.0
+DUR = 172.5
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 L = np.zeros(N, dtype=np.float64)
@@ -410,131 +410,153 @@ melody(glock, 57.6, beat, 'bell', amp=0.045)
 for k, hit in enumerate(np.arange(57.5 + 0.57, 65.5, 1.5)):
     clash(hit, 0.08)
 pop(54.6, 0.08); pop(55.15, 0.07); pop(55.7, 0.07)
-# lecciones de magia (65.5–75.5)
+# lecciones de magia (65.5–81): libros, chispas y la magia de Jack
 t = 65.6
-for c in ['G', 'A', 'F#m', 'Bm', 'G', 'A', 'D']:
-    if t > 75.4:
-        break
-    pad(CH[c], t, bar * 0.66 + 0.2, amp=0.05, att=0.4, rel=0.8, bright=0.55)
-    harp_arp(c, t, bar * 0.66, beat / 3, amp=0.03)
-    t += bar * 0.66
-for i in range(14):
-    bell(['A5', 'D6', 'F#6', 'E6', 'C#6', 'A5', 'B5', 'D6'][i % 8], 66.0 + i * 0.68, amp=0.03, decay=1.5, pan=np.sin(i) * 0.6)
-sparkle_run(70.8, ['D6', 'F#6', 'A6', 'D7'], 0.08, 0.04)
+seq = ['G', 'A', 'F#m', 'Bm', 'G', 'A', 'Em', 'A']
+i = 0
+while t < 80.9:
+    c = seq[i % len(seq)]
+    d = min(1.95, 81.0 - t)
+    pad(CH[c], t, d + 0.2, amp=0.05, att=0.4, rel=0.8, bright=0.55)
+    harp_arp(c, t, d, beat / 3, amp=0.03)
+    t += 1.95
+    i += 1
+for i in range(21):
+    bell(['A5', 'D6', 'F#6', 'E6', 'C#6', 'A5', 'B5', 'D6'][i % 8], 66.0 + i * 0.7, amp=0.03, decay=1.5, pan=np.sin(i) * 0.6)
+sparkle_run(74.0, ['A5', 'C#6', 'E6', 'A6'], 0.09, 0.035)
+sparkle_run(77.6, ['D6', 'F#6', 'A6', 'D7'], 0.08, 0.04)
 
-# E · Estallido de magia (75.5–85.5)
+# E · Estallido de magia (81–96)
+E = 82.5
 for i, n in enumerate(['D4', 'F#4', 'A4', 'D5', 'F#5', 'A5', 'D6', 'F#6', 'A6']):
-    pluck(n, 75.6 + i * 0.15, amp=0.06, decay=1.2)
-cymbal(74.6, 0.12, 2.4, reverse=True)
-pad(['D3', 'A3', 'D4'], 75.6, 1.5, amp=0.06, att=1.3, rel=0.3)
-boom(77.0, 0.55)
-cymbal(77.0, 0.14, 4.0)
-pad(['D3', 'A3', 'D4', 'F#4', 'A4', 'D5'], 77.0, 6.5, amp=0.11, att=0.15, rel=2.5, bright=0.65)
-brass(['D4', 'F#4', 'A4'], 77.0, 3.0, amp=0.05)
+    pluck(n, 81.1 + i * 0.15, amp=0.06, decay=1.2)
+cymbal(E - 2.4, 0.12, 2.4, reverse=True)
+pad(['D3', 'A3', 'D4'], 81.1, 1.5, amp=0.06, att=1.3, rel=0.3)
+boom(E, 0.55)
+cymbal(E, 0.14, 4.0)
+pad(['D3', 'A3', 'D4', 'F#4', 'A4', 'D5'], E, 7.0, amp=0.11, att=0.15, rel=2.5, bright=0.65)
+brass(['D4', 'F#4', 'A4'], E, 3.0, amp=0.05)
 for i in range(60):
-    bell(['D6', 'F#6', 'A6', 'E6', 'B6', 'A6'][i % 6], 77.1 + i * 0.09, amp=0.022 * (1 - i / 70), decay=1.0, pan=np.sin(i * 0.9) * 0.8)
-ding(77.25, 0.08)
-pad(['G3', 'D4', 'B4'], 82.5, 2.0, amp=0.05, att=0.5, rel=1.5)
+    bell(['D6', 'F#6', 'A6', 'E6', 'B6', 'A6'][i % 6], E + 0.1 + i * 0.09, amp=0.022 * (1 - i / 70), decay=1.0, pan=np.sin(i * 0.9) * 0.8)
+ding(E + 0.25, 0.08)
+# calma y asombro: Jack comprende lo extraordinario de su magia
+for c, tt, d in [('Bm', 88.6, 2.0), ('G', 90.6, 2.0), ('A', 92.6, 1.8), ('D', 94.4, 1.6)]:
+    pad(CH[c], tt, d + 0.3, amp=0.05, att=0.6, rel=1.2, bright=0.45)
+    harp_arp(c, tt, d, 0.18, amp=0.025)
+melody([('F#5', 1), ('E5', 0.5), ('D5', 0.5), ('B4', 2), ('D5', 1), ('E5', 1), ('A4', 2)], 89.0, 0.62, 'flute', amp=0.05)
 
-# F · Paseo por el bosque (86–93): juguetón, 112 bpm
+
+# Desde aquí la música sigue el tiempo de guion original (ver WARP en intro.js)
+def T(x):
+    if x < 98.2:
+        return x + 10
+    if x < 99.2:
+        return 108.2 + (x - 98.2) * 3.5
+    return x + 12.5
+
+
+# F · Paseo por el bosque: juguetón, 112 bpm
 beat = 60 / 112
 bar = 4 * beat
-t = 86.0
+t = T(86.0)
 for c in ['G', 'D', 'C', 'D']:
     pad(CH[c], t, bar, amp=0.035, att=0.3, rel=0.3)
     r = CH[c][0][:-1]
     for k in range(4):
-        pluck((r + '2') if k % 2 == 0 else CH[c][1].replace('3', '3'), t + k * beat, amp=0.06, decay=0.35, bright=0.4)
+        pluck((r + '2') if k % 2 == 0 else CH[c][1], t + k * beat, amp=0.06, decay=0.35, bright=0.4)
     for k in range(8):
         shaker(t + k * beat / 2, amp=0.03)
     t += bar
 melody([('D5', .5), ('G5', .5), ('B5', 1), ('A5', .5), ('G5', .5), ('F#5', 1), ('E5', .5), ('G5', .5), ('C6', 1), ('B5', .5),
-        ('A5', .5), ('G5', 1), ('A5', 1)], 86.2, beat, 'flute', amp=0.055)
-whoosh(88.9, 0.35, 0.06); whoosh(91.2, 0.35, 0.06)
+        ('A5', .5), ('G5', 1), ('A5', 1)], T(86.2), beat, 'flute', amp=0.055)
+whoosh(T(88.9), 0.35, 0.06); whoosh(T(91.2), 0.35, 0.06)
 
-# G · Peligro (93–103)
-pad(['D2', 'A2', 'D3'], 93.2, 6.0, amp=0.09, att=1.5, rel=0.4, bright=0.3)
-strings_trem(['D5', 'Eb5'], 94.8, 4.4, amp=0.03, rate=13)
-for k, hb in enumerate([95.4, 96.3, 97.15, 97.95, 98.65]):
-    heartbeat(hb, 0.3)
-swirl(96.4, 2.6, amp=0.1, f0=120, f1=600)
+# G · Peligro: los perros de Hades (con la aparición a cámara lenta)
+pad(['D2', 'A2', 'D3'], T(93.2), T(99.2) - T(93.2), amp=0.09, att=1.5, rel=0.4, bright=0.3)
+strings_trem(['D5', 'Eb5'], T(94.8), T(99.2) - T(94.8), amp=0.03, rate=13)
+for hb in [95.4, 96.3, 97.15, 97.95]:
+    heartbeat(T(hb), 0.3)
+for hb in [108.9, 109.9, 110.9]:
+    heartbeat(hb, 0.34)
+swirl(T(96.4), T(99.0) - T(96.4), amp=0.1, f0=120, f1=600)
+cymbal(T(99.2) - 2.0, 0.1, 2.0, reverse=True)
 beat = 60 / 132
 bar = 4 * beat
-t = 99.2
+t = T(99.2)
 chase = ['Dm', 'Dm', 'Bb', 'C', 'Dm', 'Bb', 'F', 'A', 'Dm', 'Bb', 'C', 'A']
 ci = 0
-while t < 113.6:
+while t < T(113.6):
     c = chase[ci % len(chase)]
     for k in range(8):
         taiko(t + k * beat / 2, 0.32 if k % 2 == 0 else 0.16, pitch=1.0 if k % 4 else 1.15)
     root = CH[c][0][:-1]
     for k in range(8):
         pluck(root + ('2' if k % 4 != 2 else '3'), t + k * beat / 2, amp=0.075, decay=0.22, bright=0.7)
-    if t > 102.9:
+    if t > T(102.9):
         brass([n for n in CH[c][1:]], t, bar * 0.9, amp=0.045)
-        if t > 109.4:
+        if t > T(109.4):
             strings_trem([CH[c][2], CH[c][3]], t, bar, amp=0.03, rate=16)
     else:
         strings_trem([CH[c][2]], t, bar, amp=0.025, rate=16)
     t += bar
     ci += 1
 # efectos de la pelea
-whoosh(103.1, 0.9, 0.16)
-thud(104.05, 0.4)
-shing(104.45, 0.22)
+whoosh(T(103.1), 0.9, 0.16)
+thud(T(104.05), 0.4)
+shing(T(104.45), 0.22)
 for s0 in [106.1, 107.4, 108.8]:
-    whoosh(s0 - 0.3, 0.35, 0.12)
-    clash(s0, 0.32)
+    whoosh(T(s0) - 0.3, 0.35, 0.12)
+    clash(T(s0), 0.32)
 for k in range(24):
-    taiko(110.0 + k * 0.13, 0.05 + 0.012 * k, pitch=1.4)
-cymbal(111.0, 0.12, 2.85, reverse=True)
+    taiko(T(110.0) + k * 0.13, 0.05 + 0.012 * k, pitch=1.4)
+cymbal(T(111.0), 0.12, 2.85, reverse=True)
 
-# H · La caída (113–120.5)
-whoosh(113.55, 0.35, 0.16)
-clash(113.85, 0.35)
-boom(113.85, 0.6, 4.0)
-strings_trem(['A5'], 114.0, 4.0, amp=0.03, rate=3)
+# H · La caída
+whoosh(T(113.55), 0.35, 0.16)
+clash(T(113.85), 0.35)
+boom(T(113.85), 0.6, 4.0)
+strings_trem(['A5'], T(114.0), 4.0, amp=0.03, rate=3)
 for hb in [114.8, 115.9, 117.2]:
-    heartbeat(hb, 0.22)
-thud(117.6, 0.3)
+    heartbeat(T(hb), 0.22)
+thud(T(117.6), 0.3)
 for n, tt in [('A4', 115.6), ('F4', 116.4), ('D4', 117.2)]:
-    piano(n, tt, amp=0.09, dur=1.8)
+    piano(n, T(tt), amp=0.09, dur=1.8)
 for i, n in enumerate(['D5', 'F#5', 'A5', 'D6', 'F#6', 'A6']):
-    bell(n, 117.7 + i * 0.42, amp=0.04, decay=2.4, pan=-0.3 + i * 0.12)
-pad(['D4', 'A4', 'F#5'], 117.6, 2.0, amp=0.04, att=1.2, rel=1.2, bright=0.7)
+    bell(n, T(117.7) + i * 0.42, amp=0.04, decay=2.4, pan=-0.3 + i * 0.12)
+pad(['D4', 'A4', 'F#5'], T(117.6), 2.0, amp=0.04, att=1.2, rel=1.2, bright=0.7)
 
-# I · Llanto (120.5–129.5): piano en Re menor, 66 bpm
+# I · Llanto: piano en Re menor, 66 bpm
 beat = 60 / 66
-rain_noise(120.4, 132.5, 0.05)
-for c, t in [('Dm', 121.0), ('Bb', 123.7), ('Gm', 126.4), ('A', 129.1)]:
-    pad(CH[c], t, 2.9, amp=0.04, att=1.0, rel=1.2, bright=0.35)
-    piano(CH[c][0].replace('3', '2') if '3' in CH[c][0] else CH[c][0], t, amp=0.07, dur=2.5)
+rain_noise(T(120.4), T(132.5), 0.05)
+for c, tt in [('Dm', 121.0), ('Bb', 123.7), ('Gm', 126.4), ('A', 129.1)]:
+    pad(CH[c], T(tt), 2.9, amp=0.04, att=1.0, rel=1.2, bright=0.35)
+    piano(CH[c][0].replace('3', '2') if '3' in CH[c][0] else CH[c][0], T(tt), amp=0.07, dur=2.5)
 melody([('A4', 1), ('F4', 1), ('E4', 1), ('D4', 1), ('D4', 1), ('C4', 1), ('Bb3', 1), ('A3', 1), ('G3', 1), ('Bb3', 1), ('D4', 1), ('G4', 1)],
-       121.0, beat * 0.74, 'piano', amp=0.085)
+       T(121.0), beat * 0.74, 'piano', amp=0.085)
 
-# J · Castiel (129.5–147)
-cymbal(128.9, 0.1, 2.2, reverse=True)
+# J · Castiel
+cymbal(T(128.9), 0.1, 2.2, reverse=True)
 for i, n in enumerate(['D4', 'F#4', 'A4', 'B4', 'D5', 'F#5', 'A5', 'B5', 'D6']):
-    pluck(n, 129.7 + i * 0.14, amp=0.05, decay=1.5)
-bell('D6', 131.1, 0.08, 3.0); bell('A5', 131.12, 0.06, 3.0); bell('F#6', 131.15, 0.05, 3.0)
-pad(['D3', 'A3', 'D4', 'E4', 'F#4', 'A4'], 131.0, 2.4, amp=0.09, att=0.2, rel=1.5, bright=0.7)
+    pluck(n, T(129.7) + i * 0.14, amp=0.05, decay=1.5)
+bell('D6', T(131.1), 0.08, 3.0); bell('A5', T(131.12), 0.06, 3.0); bell('F#6', T(131.15), 0.05, 3.0)
+pad(['D3', 'A3', 'D4', 'E4', 'F#4', 'A4'], T(131.0), 2.4, amp=0.09, att=0.2, rel=1.5, bright=0.7)
 beat = 60 / 70
-t = 133.3
+t = T(133.3)
 for c in ['Bm', 'G', 'D', 'A']:
     pad(CH[c], t, 2.7, amp=0.045, att=0.9, rel=1.0, bright=0.45)
     harp_arp(c, t, 2.6, beat / 2, amp=0.025)
     t += 2.7
 pad(CH['D'], t, 3.0, amp=0.045, att=0.9, rel=1.0, bright=0.45)
 for i, n in enumerate(['F#5', 'E5', 'D5', 'A4', 'B4', 'D5', 'E5', 'F#5']):
-    bell(n, 134.0 + i * 1.3, amp=0.03, decay=2.0, pan=np.sin(i) * 0.5)
-swirl(144.2, 3.0, amp=0.13, f0=150, f1=3000)
-pad(['D2', 'A2', 'D3', 'F3', 'A3'], 144.4, 2.6, amp=0.08, att=1.5, rel=0.8, bright=0.5)
-sparkle_run(145.0, ['A5', 'D6', 'E6', 'F#6', 'A6'], 0.1, 0.035)
+    bell(n, T(134.0) + i * 1.3, amp=0.03, decay=2.0, pan=np.sin(i) * 0.5)
+swirl(T(144.2), 3.0, amp=0.13, f0=150, f1=3000)
+pad(['D2', 'A2', 'D3', 'F3', 'A3'], T(144.4), 2.6, amp=0.08, att=1.5, rel=0.8, bright=0.5)
+sparkle_run(T(145.0), ['A5', 'D6', 'E6', 'F#6', 'A6'], 0.1, 0.035)
 
-# K · Final heroico (147–160): Re mayor, 84 bpm
+# K · Final heroico: Re mayor, 84 bpm
 beat = 60 / 84
 bar = 4 * beat
-t = 147.0
+t = T(147.0)
 for c in ['D', 'Bm', 'G', 'A', 'D']:
     pad(CH[c], t, bar + 0.2, amp=0.075, att=0.5, rel=1.0, bright=0.6)
     strings_trem([CH[c][2], CH[c][3]], t, bar, amp=0.02, rate=7)
@@ -542,15 +564,15 @@ for c in ['D', 'Bm', 'G', 'A', 'D']:
     taiko(t, 0.25, pitch=0.9)
     taiko(t + 2 * beat, 0.15, pitch=0.9)
     t += bar
-melody([('A4', 1), ('D5', 1), ('F#5', 1.5), ('E5', .5), ('D5', 1), ('B4', 1), ('D5', 2), ('G5', 1), ('F#5', 1), ('E5', 1), ('D5', 1),
-        ('C#5', 2), ('E5', 2), ('D5', 4)], 147.0, beat, 'brass', amp=0.05)
-melody([('A4', 1), ('D5', 1), ('F#5', 1.5), ('E5', .5), ('D5', 1), ('B4', 1), ('D5', 2), ('G5', 1), ('F#5', 1), ('E5', 1), ('D5', 1),
-        ('C#5', 2), ('E5', 2), ('D5', 4)], 147.0, beat, 'flute', amp=0.045, pan=0.15)
-boom(152.2, 0.5, 4.0)
-cymbal(152.2, 0.12, 4.0)
-pad(['D3', 'A3', 'D4', 'F#4', 'A4', 'D5'], 152.2, 6.0, amp=0.08, att=0.1, rel=2.0, bright=0.7)
-swirl(154.6, 1.6, amp=0.1, f0=400, f1=4000)
-sparkle_run(155.3, ['D6', 'F#6', 'A6', 'D7', 'F#7'], 0.07, 0.03)
+theme = [('A4', 1), ('D5', 1), ('F#5', 1.5), ('E5', .5), ('D5', 1), ('B4', 1), ('D5', 2), ('G5', 1), ('F#5', 1), ('E5', 1), ('D5', 1),
+         ('C#5', 2), ('E5', 2), ('D5', 4)]
+melody(theme, T(147.0), beat, 'brass', amp=0.05)
+melody(theme, T(147.0), beat, 'flute', amp=0.045, pan=0.15)
+boom(T(152.2), 0.5, 4.0)
+cymbal(T(152.2), 0.12, 4.0)
+pad(['D3', 'A3', 'D4', 'F#4', 'A4', 'D5'], T(152.2), 6.0, amp=0.08, att=0.1, rel=2.0, bright=0.7)
+swirl(T(154.6), 1.6, amp=0.1, f0=400, f1=4000)
+sparkle_run(T(155.3), ['D6', 'F#6', 'A6', 'D7', 'F#7'], 0.07, 0.03)
 
 # ================================================================== mezcla
 print('reverberación...')

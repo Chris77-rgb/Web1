@@ -5,7 +5,7 @@ estilo cartoon y cámara cenital, como Cat Quest 2. Todos los personajes, enemig
 objetos y escenarios son **modelos 3D generados por código** con Three.js. No se usa
 ninguna imagen 2D como sustituto de un modelo.
 
-- **Vídeo:** `intro/video/journey-to-the-underworld-intro.mp4` (1280×720, 30 fps, 2:40, con música).
+- **Vídeo:** `intro/video/journey-to-the-underworld-intro.mp4` (1280×720, 30 fps, 2:52, con música).
 - **Versión interactiva:** `intro/index.html`. La misma animación se reproduce en
   tiempo real en el navegador, con los botones «Ver la historia» y «Saltar».
 
@@ -14,19 +14,22 @@ ninguna imagen 2D como sustituto de un modelo.
 | Tiempo | Escena |
 | --- | --- |
 | 0:00 | Atardecer: Jack vuelve a casa de su patrulla de caballero. |
-| 0:09 | Ve algo frente a su puerta (¡!). |
-| 0:16 | La cesta: dos gatitos bebés de espaldas (Mushu y Gajeel) y una carta. |
-| 0:22 | Jack lee la carta. |
+| 0:09 | Se encuentra una cesta frente a su puerta. |
+| 0:16 | Dentro, solo se ven de espaldas las cabecitas de dos gatitos bebés, junto a una carta. |
+| 0:22 | Jack lee la carta (texto completo). |
 | 0:42 | «Ay… Amigo, claro que lo haré.» |
-| 0:49 | Montaje: Jack los cuida, entrena a Gajeel con la espada y enseña magia a Mushu. |
-| 1:15 | La magia de Mushu se desborda: es extraordinaria. |
-| 1:26 | Mushu y Gajeel salen solos al bosque. |
-| 1:33 | Los perros soldados de Hades los persiguen. |
-| 1:43 | Jack se interpone y lucha, pero son demasiados. |
-| 1:53 | Jack cae; su alma se eleva. |
-| 2:00 | Mushu y Gajeel lloran junto a Jack. |
-| 2:09 | Aparece Castiel: «Yo sé cómo recuperar el alma de Jack…». |
-| 2:24 | Se abre el portal al inframundo. Título final. |
+| 0:49 | Jack cuida a Mushu y Gajeel como a sus propios hijos y entrena a Gajeel con la espada. |
+| 1:05 | Mushu es especial: Jack le enseña magia con sus libros y sus propios conocimientos. |
+| 1:21 | La magia de Mushu se desborda: es extraordinaria. |
+| 1:36 | Mushu y Gajeel salen sin la supervisión de Jack. |
+| 1:43 | Los perros enviados por Hades aparecen (a cámara lenta) y los persiguen. |
+| 1:55 | Jack se interpone y lucha, pero son demasiados… |
+| 2:06 | …y acaba muriendo; su alma se eleva. |
+| 2:13 | Gajeel y Mushu lloran junto a Jack. |
+| 2:22 | Aparece Castiel: «Yo sé cómo recuperar el alma de Jack… Seguidme, yo os guiaré.» |
+| 2:37 | Se abre el portal al inframundo: «Y así comienza la aventura.» Título final. |
+
+La narración usa las frases de la historia tal como las escribiste.
 
 ## Personajes (modelados a partir de tus imágenes)
 
