@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journey to the Underworld · Intro</title>
+  <link rel="stylesheet" href="css/intro.css">
+  <script type="importmap">
+    { "imports": { "three": "./js/lib/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="view"></canvas>
+    <div id="overlay">
+      <div id="bar-top" class="bar"></div>
+      <div id="bar-bottom" class="bar"></div>
+      <div id="narration"><span></span></div>
+      <div id="dialog">
+        <div class="name"></div>
+        <div class="text"></div>
+        <div class="arrow">▼</div>
+      </div>
+      <div id="letter">
+        <div class="paper">
+          <div class="text"></div>
+          <div class="seal">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <g fill="#e9f2ff">
+                <ellipse cx="20" cy="27" rx="9" ry="7.5"/>
+                <ellipse cx="9" cy="17" rx="3.6" ry="4.6"/>
+                <ellipse cx="16" cy="10.5" rx="3.6" ry="4.8"/>
+                <ellipse cx="24" cy="10.5" rx="3.6" ry="4.8"/>
+                <ellipse cx="31" cy="17" rx="3.6" ry="4.6"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div id="title-shade"></div>
+      <div id="title">
+        <div class="pre">JOURNEY TO THE</div>
+        <div class="main">Underworld</div>
+      </div>
+      <div id="fade"></div>
+    </div>
+    <div id="start-screen">
+      <div class="logo">
+        <div class="pre">JOURNEY TO THE</div>
+        <div class="main">Underworld</div>
+      </div>
+      <button id="start-btn">▶ Ver la historia</button>
+      <p class="hint">Activa el sonido</p>
+    </div>
+    <button id="skip-btn" hidden>Saltar ▸▸</button>
+    <div id="end-screen" hidden>
+      <button id="replay-btn">↻ Ver otra vez</button>
+    </div>
+  </div>
+  <audio id="music" src="audio/intro.mp3" preload="auto"></audio>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
